@@ -8,8 +8,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::prefix('categories')->controller(CategoryController::class)
-    ->name('categories')
-    ->group(function () {
-        Router::get('/', 'index')->name('index');
-    });
+// Route::prefix('categories')->controller(CategoryController::class)
+//     ->name('categories')
+//     ->group(function () {
+//         Router::get('/', 'index')->name('index');
+//     });
