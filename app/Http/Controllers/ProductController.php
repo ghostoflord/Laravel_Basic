@@ -12,8 +12,8 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $product = Product::latest()->paginate(10);
-        return view('product.index', compact('products'));
+        $products = Product::latest()->paginate(10);
+        return view('products.index', compact('products'));
     }
 
     /**
@@ -21,7 +21,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('product.create');
+        return view('products.create');
     }
 
     /**
@@ -37,7 +37,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        return view('product.show', compact('product.create'));
+        return view('products.show', compact('products.create'));
     }
 
     /**
@@ -45,7 +45,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        return view('product.edit', compact('product'));
+        return view('products.edit', compact('products'));
     }
 
     /**
@@ -54,7 +54,7 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $product->update($request->validate());
-        return redirect()->route('product.index')
+        return redirect()->route('products.index')
             ->with('success', 'Cập nhật sản phẩm thành công');
     }
 
@@ -64,7 +64,7 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        return redirect()->route('product.index')
+        return redirect()->route('products.index')
             ->with('success', 'Xóa sản phẩm thành công');
     }
 }
