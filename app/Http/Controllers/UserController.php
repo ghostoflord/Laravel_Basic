@@ -11,8 +11,9 @@ class UserController extends Controller
     // GET /api/users - Lấy danh sách
     public function index()
     {
-        $users = User::all();
-        return response()->json($users);
+        // $users = User::all();
+        // return response()->json($users);
+        return ["1","2","3"];
     }
 
     // POST /api/users - Tạo mới
